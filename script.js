@@ -1724,11 +1724,14 @@ function bindEvents() {
     $("#workspace").scrollIntoView({ behavior: "auto", block: "start" });
   });
 
-  $("#hero-upload").addEventListener("click", openFilePicker);
+  $("#hero-upload").addEventListener("click", () => {
+    $("#workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("#empty-upload").addEventListener("click", openFilePicker);
 
   $("#hero-sample").addEventListener("click", () => {
     loadSampleImage();
+    $("#workspace").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   $("#sample-image").addEventListener("click", loadSampleImage);
