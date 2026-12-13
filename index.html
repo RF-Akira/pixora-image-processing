@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b09">
+  <title>PIXORA — Image Enhancement Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">P.</span>
+        <span class="brand-name">PIXORA<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="topbar-center">
+        <span class="status-dot"></span>
+        <span data-i18n="header.title">IMAGE ENHANCEMENT STUDIO</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="version-label" data-i18n="header.subtitle">DIGITAL IMAGE PROCESSING</span>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language" title="Bahasa tampilan: Indonesia">
+          <span class="language-mark">文</span><span id="language-label">ID</span>
+        </button>
+        <button class="icon-button" id="theme-indicator" type="button" title="Go to image workspace" aria-label="Go to image workspace" data-i18n-title="header.workspace.title" data-i18n-aria="header.workspace.title">
+          <span>◈</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> <span data-i18n="hero.eyebrow">IMAGE PROCESSING WORKSPACE</span></div>
+          <h1><span data-i18n="hero.title.first">See beyond</span><br><span><span data-i18n="hero.title.second">the</span> <em data-i18n="hero.title.third">pixels.</em></span></h1>
+          <p data-i18n="hero.description">
+            Tingkatkan kualitas citra, temukan detail yang tersembunyi,
+            dan pahami bagaimana setiap proses mengubah gambar.
+          </p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="hero-upload">
+              <span>＋</span> <span data-i18n="hero.upload">Mulai mengolah</span>
+            </button>
+            <button class="button button-ghost" id="hero-sample">
+              <span data-i18n="hero.sample">Lihat contoh</span> <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Ilustrasi visual pengolahan citra" data-i18n-aria="hero.art.aria">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-image">
+            <div class="art-image-top">
+              <span data-i18n="art.analysis">PIXEL ANALYSIS</span>
+              <span>01 / 03</span>
+            </div>
+            <div class="art-landscape">
+              <div class="land-sun"></div>
+              <div class="land-mountain mountain-back"></div>
+              <div class="land-mountain mountain-front"></div>
+              <div class="land-ground"></div>
+              <div class="land-scan"></div>
+            </div>
+            <div class="art-image-bottom">
+              <span data-i18n="art.original">ORIGINAL IMAGE</span>
+              <span class="art-tag">RGB / 24 BIT</span>
+            </div>
+          </div>
+          <div class="art-floating floating-top">
+            <span class="floating-icon">⌁</span>
+            <div><strong data-i18n="art.enhancement">Enhancement</strong><small data-i18n="art.clarity">Image clarity</small></div>
+          </div>
+          <div class="art-floating floating-bottom">
+            <span class="floating-icon">▦</span>
+            <div><strong data-i18n="art.histogram">Histogram</strong><small data-i18n="art.distribution">Pixel distribution</small></div>
+          </div>
+          <span class="art-index" data-i18n="art.index">FIG. 001 — PIXORA LAB</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span></span> <span data-i18n="workspace.eyebrow">PIXORA WORKSPACE</span></div>
+            <h2><span data-i18n="workspace.title">Image workspace</span><span class="brand-dot">.</span></h2>
+            <p data-i18n="workspace.description">Ruang kerja untuk menyempurnakan citra dan membandingkan hasil.</p>
+          </div>
+          <div class="workspace-status">
+            <span class="status-dot"></span>
+            <span id="workspace-status" data-i18n="status.waiting">WAITING FOR IMAGE</span>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <aside class="sidebar">
+            <section class="control-section upload-section">
+              <div class="control-heading">
+                <div>
+                  <span class="control-kicker" data-i18n="source.kicker">SOURCE</span>
+                  <h3 data-i18n="source.title">Image source</h3>
+                  <p data-i18n="source.description">Upload a file or paste an image URL.</p>
+                </div>
+              </div>
+
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Pilih atau jatuhkan gambar" data-i18n-aria="source.dropzone.aria">
+                <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+                <div class="upload-symbol">↑</div>
+                <strong data-i18n="source.dropzone.title">Drop your image here</strong>
+                <span data-i18n="source.dropzone.description">atau klik untuk memilih file</span>
+                <small data-i18n="source.formats">JPG, PNG, WEBP, BMP</small>
+              </div>
+
+              <form class="url-import" id="url-import-form">
+                <label class="control-label" for="image-url" data-i18n="source.url.label">Atau masukkan URL gambar</label>
+                <div class="url-import-row">
+                  <input id="image-url" type="url" inputmode="url" placeholder="https://example.com/image.jpg" autocomplete="url" data-i18n-placeholder="source.url.placeholder" aria-label="Image URL" data-i18n-aria="source.url.label">
+                  <button class="button button-outline" id="load-url" type="submit" data-i18n="source.url.load">Load</button>
+                </div>
+                <small class="url-hint" data-i18n="source.url.hint">Remote images must allow cross-origin access (CORS).</small>
+              </form>
+
+              <div class="file-information" id="file-information" hidden>
+                <div class="file-icon">▧</div>
+                <div class="file-detail">
+                  <strong id="file-name">image.png</strong>
+                  <span id="file-size">0 KB</span>
+                  <span class="file-extra"><span id="file-resolution">—</span><span id="file-format">—</span></span>
+                </div>
+                <button class="text-button" id="remove-image" title="Hapus gambar" data-i18n-title="source.remove">×</button>
+              </div>
+
+              <button class="button button-outline button-full" id="sample-image">
+                <span data-i18n="source.sample">Use sample image</span> <span>↗</span>
+              </button>
+              <p class="error-message" id="error-message" role="alert"></p>
+            </section>
+
+            <section class="control-section">
+              <div class="control-heading">
+                <div>
+                  <span class="control-kicker" data-i18n="preset.kicker">QUICK ACTIONS</span>
+                  <h3 data-i18n="preset.title">Presets</h3>
+                  <p data-i18n="preset.description">Start with a tuned combination of tools.</p>
+                </div>
+              </div>
+
+              <div class="preset-list">
+                <button class="preset-button" data-preset="lowlight" disabled>
+                  <span class="preset-icon">☼</span>
+                  <span><strong data-i18n="preset.lowlight.title">Low-light recovery</strong><small data-i18n="preset.lowlight.description">Meningkatkan detail gambar gelap</small></span>
+                  <span class="preset-arrow">↗</span>
+                </button>
+                <button class="preset-button" data-preset="document" disabled>
+                  <span class="preset-icon">▤</span>
+                  <span><strong data-i18n="preset.document.title">Document clarity</strong><small data-i18n="preset.document.description">Memperjelas teks dan kontras</small></span>
+                  <span class="preset-arrow">↗</span>
+                </button>
+                <button class="preset-button" data-preset="detail" disabled>
+                  <span class="preset-icon">⌗</span>
+                  <span><strong data-i18n="preset.detail.title">Detail enhancement</strong><small data-i18n="preset.detail.description">Menonjolkan detail dan tepi</small></span>
+                  <span class="preset-arrow">↗</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="control-section">
+              <div class="control-heading">
+                <div>
+                  <span class="control-kicker" data-i18n="adjust.kicker">MANUAL CONTROLS</span>
+                  <h3 data-i18n="adjust.title">Adjustments</h3>
+                  <p data-i18n="adjust.description">Fine-tune the image with individual methods.</p>
+                </div>
+              </div>
+
+              <div class="tool-group">
+                <div class="tool-group-title">
+                  <span data-i18n="group.tone">TONE ADJUSTMENT</span>
+                </div>
+
+                <label class="control-label" for="brightness">
+                  <span data-i18n="control.brightness">Brightness</span>
+                  <output id="brightness-value">0</output>
+                </label>
+                <input type="range" id="brightness" min="-100" max="100" value="0" disabled>
+
+                <label class="control-label" for="contrast">
+                  <span data-i18n="control.contrast">Contrast</span>
+                  <output id="contrast-value">0</output>
+                </label>
+                <input type="range" id="contrast" min="-100" max="100" value="0" disabled>
+
+                <label class="check-control">
+                  <input type="checkbox" id="grayscale" disabled>
+                  <span class="custom-check"></span>
+                  <span><strong data-i18n="control.grayscale">Grayscale conversion</strong><small data-i18n="control.grayscale.hint">Convert the image to shades of gray.</small></span>
+                </label>
+              </div>
+
+              <div class="tool-group">
+                <div class="tool-group-title">
+                  <span data-i18n="group.histogram">HISTOGRAM &amp; RANGE</span>
+                </div>
+
+                <label class="check-control">
+                  <input type="checkbox" id="equalize" disabled>
+                  <span class="custom-check"></span>
+                  <span><strong data-i18n="control.equalize">Histogram equalization</strong><small data-i18n="control.equalize.hint">Redistribute luminance for improved contrast.</small></span>
+                </label>
+
+                <label class="check-control">
+                  <input type="checkbox" id="stretch" disabled>
+                  <span class="custom-check"></span>
+                  <span><strong data-i18n="control.stretch">Contrast stretching</strong><small data-i18n="control.stretch.hint">Expand the image intensity range.</small></span>
+                </label>
+
+                <label class="control-label" for="equalize-mode">
+                  <span data-i18n="control.equalize.mode">Equalization mode</span>
+                </label>
+                <select id="equalize-mode" disabled>
+                  <option value="luminance" data-i18n="option.luminance">Color / Luminance</option>
+                  <option value="grayscale" data-i18n="option.grayscale">Grayscale</option>
+                </select>
+              </div>
+
+              <div class="tool-group">
+                <div class="tool-group-title">
+                  <span data-i18n="group.convolution">CONVOLUTION FILTERS</span>
+                </div>
+
+                <label class="control-label" for="convolution">
+                  <span data-i18n="control.kernel">Kernel operation</span>
+                </label>
+                <select id="convolution" disabled>
+                  <option value="none" data-i18n="kernel.none">No filter</option>
+                  <option value="box" data-i18n="kernel.box">Box blur (3×3)</option>
+                  <option value="gaussian" data-i18n="kernel.gaussian">Gaussian blur (3×3)</option>
+                  <option value="sharpen" data-i18n="kernel.sharpen">Sharpen (3×3)</option>
+                  <option value="strong" data-i18n="kernel.strong">Strong sharpen (3×3)</option>
+                  <option value="sobel" data-i18n="kernel.sobel">Sobel edge detection</option>
+                  <option value="prewitt" data-i18n="kernel.prewitt">Prewitt edge detection</option>
+                  <option value="emboss" data-i18n="kernel.emboss">Emboss (3×3)</option>
+                </select>
+
+                <div class="kernel-preview">
+                  <div class="kernel-preview-header">
+                    <span data-i18n="kernel.active">ACTIVE KERNEL</span>
+                    <span id="kernel-name">IDENTITY</span>
+                  </div>
+                  <div class="kernel-matrix" id="kernel-matrix">
+                    <span>0</span><span>0</span><span>0</span>
+                    <span>0</span><span>1</span><span>0</span>
+                    <span>0</span><span>0</span><span>0</span>
+                  </div>
+                  <p id="kernel-description">Tidak ada operasi konvolusi yang diterapkan.</p>
+                </div>
+              </div>
+
+              <div class="tool-group">
+                <div class="tool-group-title">
+                  <span data-i18n="group.threshold">THRESHOLD</span>
+                </div>
+
+                <label class="check-control">
+                  <input type="checkbox" id="threshold-enabled" disabled>
+                  <span class="custom-check"></span>
+                  <span><strong data-i18n="control.threshold">Binary threshold</strong><small data-i18n="control.threshold.hint">Turn the image into black and white.</small></span>
+                </label>
+
+                <label class="control-label" for="threshold">
+                  <span data-i18n="control.threshold.value">Threshold value</span>
+                  <output id="threshold-value">128</output>
+                </label>
+                <input type="range" id="threshold" min="0" max="255" value="128" disabled>
+              </div>
+            </section>
+
+            <section class="sidebar-actions">
+              <button class="button button-outline" id="reset-button" disabled>↺ <span data-i18n="action.reset">Reset</span></button>
+              <button class="button button-primary" id="download-button" disabled>↓ <span data-i18n="action.export">Export PNG</span></button>
+            </section>
+          </aside>
+
+          <div class="main-workspace">
+            <section class="preview-panel">
+              <div class="panel-topline">
+                <div>
+                  <span class="panel-kicker" data-i18n="preview.kicker">VISUAL OUTPUT</span>
+                  <h3 data-i18n="preview.title">Image comparison</h3>
+                </div>
+                <div class="view-switch">
+                  <button class="view-button active" data-view="split" data-i18n="preview.split">Split view</button>
+                  <button class="view-button" data-view="slider" data-i18n="preview.slider">Compare slider</button>
+                </div>
+              </div>
+
+              <div class="empty-workspace" id="empty-workspace">
+                <div class="empty-graphic">
+                  <div class="empty-frame"><span>＋</span></div>
+                  <div class="empty-spark spark-one"></div>
+                  <div class="empty-spark spark-two"></div>
+                </div>
+                <h3 data-i18n="preview.empty.title">Your canvas is waiting.</h3>
+                <p data-i18n="preview.empty.description">Unggah gambar untuk melihat proses peningkatan kualitas citra di sini.</p>
+                <button class="button button-primary" id="empty-upload"><span data-i18n="preview.empty.upload">Pilih gambar</span> <span>↑</span></button>
+              </div>
+
+              <div class="image-comparison" id="split-view" hidden>
+                <div class="image-card">
+                  <div class="image-card-heading">
+                    <span><i class="legend-dot original-dot"></i> <span data-i18n="compare.original">ORIGINAL</span></span>
+                    <span id="original-dimensions">—</span>
+                  </div>
+                  <div class="image-canvas-wrap">
+                    <canvas id="original-canvas"></canvas>
+                  </div>
+                </div>
+                <div class="image-card">
+                  <div class="image-card-heading">
+                    <span><i class="legend-dot enhanced-dot"></i> <span data-i18n="compare.enhanced">ENHANCED</span></span>
+                    <span id="enhanced-dimensions">—</span>
+                  </div>
+                  <div class="image-canvas-wrap">
+                    <canvas id="enhanced-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-comparison" id="slider-view" hidden>
+                <div class="slider-stage" id="slider-stage">
+                  <canvas id="slider-after"></canvas>
+                  <div class="slider-before-clip" id="slider-before-clip">
+                    <canvas id="slider-before"></canvas>
+                  </div>
+                  <div class="slider-divider" id="slider-divider">
+                    <span aria-hidden="true">↔</span>
+                  </div>
+                  <span class="slider-label slider-label-before" data-i18n="compare.original">ORIGINAL</span>
+                  <span class="slider-label slider-label-after" data-i18n="compare.enhanced">ENHANCED</span>
+                </div>
+                <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Posisi pembanding Before dan After" data-i18n-aria="compare.slider.aria">
+                <div class="slider-hint" data-i18n="compare.slider.hint">Geser untuk membandingkan gambar asli dan hasil enhancement.</div>
+              </div>
+
+              <div class="preview-footer" id="preview-footer" hidden>
+                <span><i class="legend-dot original-dot"></i> <span data-i18n="compare.original.image">Original image</span></span>
+                <span><i class="legend-dot enhanced-dot"></i> <span data-i18n="compare.processed.image">Processed image</span></span>
+                <span id="processing-time">0 ms</span>
+              </div>
+            </section>
+
+            <section class="analysis-grid">
+              <div class="analysis-panel">
+                <div class="panel-topline">
+                  <div>
+                    <span class="panel-kicker" data-i18n="histogram.kicker">IMAGE ANALYSIS</span>
+                    <h3 data-i18n="histogram.title">Histogram distribution</h3>
+                  </div>
+                  <select id="histogram-channel" disabled>
+                    <option value="rgb" data-i18n="histogram.rgb">RGB channels</option>
+                    <option value="red" data-i18n="histogram.red">Red channel</option>
+                    <option value="green" data-i18n="histogram.green">Green channel</option>
+                    <option value="blue" data-i18n="histogram.blue">Blue channel</option>
+                    <option value="gray" data-i18n="histogram.gray">Grayscale</option>
+                  </select>
+                </div>
+
+                <div class="histogram-legend">
+                  <span data-histogram-legend="red"><i class="legend-dot red-dot"></i> <span data-i18n="color.red">Red</span></span>
+                  <span data-histogram-legend="green"><i class="legend-dot green-dot"></i> <span data-i18n="color.green">Green</span></span>
+                  <span data-histogram-legend="blue"><i class="legend-dot blue-dot"></i> <span data-i18n="color.blue">Blue</span></span>
+                  <span data-histogram-legend="gray" hidden><i class="legend-dot gray-dot"></i> <span data-i18n="color.gray">Grayscale</span></span>
+                </div>
+
+                <div class="histogram-container">
+                  <canvas id="histogram-canvas"></canvas>
+                </div>
+                <div class="histogram-axis"><span>0</span><span>64</span><span>128</span><span>192</span><span>255</span></div>
+                <div class="histogram-caption" data-i18n="histogram.caption">Distribusi intensitas piksel dari gambar yang sedang dipilih.</div>
+              </div>
+
+              <div class="analysis-panel image-info-panel">
+                <div class="panel-topline">
+                  <div>
+                    <span class="panel-kicker" data-i18n="info.kicker">IMAGE PROPERTIES</span>
+                    <h3 data-i18n="info.title">Image information</h3>
+                  </div>
+                  <span class="info-symbol">⌗</span>
+                </div>
+                <div class="info-list">
+                  <div><span data-i18n="info.resolution">Resolution</span><strong id="info-resolution">—</strong></div>
+                  <div><span data-i18n="info.pixels">Total pixels</span><strong id="info-pixels">—</strong></div>
+                  <div><span data-i18n="info.color">Color mode</span><strong id="info-color">—</strong></div>
+                  <div><span data-i18n="info.format">File format</span><strong id="info-format">—</strong></div>
+                  <div><span data-i18n="info.processing">Processing</span><strong id="info-processing" data-i18n="processing.original">Original</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="method-note">
+              <div class="method-note-icon">∑</div>
+              <div>
+                <span class="panel-kicker" data-i18n="method.kicker">PROCESSING PRINCIPLE</span>
+                <h3 id="method-title" data-i18n="method.default.title">Understanding image enhancement</h3>
+                <p id="method-description" data-i18n="method.default.description">
+                  Image enhancement merupakan proses untuk meningkatkan kualitas visual citra.
+                  Pilih salah satu teknik pada panel untuk melihat perubahan pada gambar.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section">
+        <div class="feature-heading">
+          <div>
+            <div class="eyebrow"><span></span> <span data-i18n="features.eyebrow">BUILT AROUND IMAGE PROCESSING</span></div>
+            <h2 data-i18n="features.title">One image. Different possibilities.</h2>
+          </div>
+          <p data-i18n="features.description">Setiap metode memiliki fungsi berbeda untuk membantu menampilkan informasi visual yang lebih jelas.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <div class="feature-icon">◐</div>
+            <h3 data-i18n="feature.adjust.title">Image enhancement</h3>
+            <p data-i18n="feature.adjust.description">Atur brightness, contrast, dan rentang intensitas untuk meningkatkan kualitas visual.</p>
+            <span class="feature-category" data-i18n="feature.adjust.category">ADJUSTMENT</span>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <div class="feature-icon">▦</div>
+            <h3 data-i18n="feature.histogram.title">Histogram analysis</h3>
+            <p data-i18n="feature.histogram.description">Amati distribusi intensitas RGB dan perubahan histogram setelah proses equalization.</p>
+            <span class="feature-category" data-i18n="feature.histogram.category">HISTOGRAM</span>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <div class="feature-icon">⌗</div>
+            <h3 data-i18n="feature.convolution.title">Convolution lab</h3>
+            <p data-i18n="feature.convolution.description">Uji kernel blur, sharpening, dan edge detection untuk mengamati perubahan detail citra.</p>
+            <span class="feature-category" data-i18n="feature.convolution.category">CONVOLUTION</span>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">04</span>
+            <div class="feature-icon">⇄</div>
+            <h3 data-i18n="feature.comparison.title">Visual comparison</h3>
+            <p data-i18n="feature.comparison.description">Bandingkan citra asli dan hasil pengolahan melalui tampilan berdampingan atau slider.</p>
+            <span class="feature-category" data-i18n="feature.comparison.category">COMPARISON</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">P.</span><span class="brand-name">PIXORA<span class="brand-dot">.</span></span></a>
+      <p data-i18n="footer.description">IMAGE ENHANCEMENT STUDIO · DIGITAL IMAGE PROCESSING</p>
+      <span>© 2026 PIXORA LAB</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
